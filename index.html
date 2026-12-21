@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zasa Launcher · ZickGamerrr Client</title>
+  <meta name="description" content="Zasa Launcher: launcher de Minecraft Java premium y no premium con los Modpacks de Zick. Minecraft 1.21.1 con Fabric, 13 autos realistas y actualizaciones automáticas.">
+  <meta name="theme-color" content="#0B0F14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zasa Launcher · ZickGamerrr Client">
+  <meta property="og:description" content="Launcher de Minecraft Java premium y no premium con los Modpacks de Zick.">
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preload" as="image" href="assets/bg-hero.jpg">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Iconos (sprite SVG) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></symbol>
+      <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.6 10.4 4.5v7H3zM11.7 4.3 21 3v8.5h-9.3zM3 12.6h7.4v7L3 18.5zM11.7 12.6H21V21l-9.3-1.3z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8.5-11h-6z"/></symbol>
+      <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.8"/><path d="M12 3.5v5.7M12 14.8v5.7M3.5 12h5.7M14.8 12h5.7"/></symbol>
+      <symbol id="i-seat" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M3.5 16.5v-3.3a2 2 0 0 1 1.3-1.9L7 10.5l2.1-3.1A2 2 0 0 1 10.8 6.5h3.4a2 2 0 0 1 1.6.8l2.5 3.2 2 .8a2 2 0 0 1 1.2 1.8v3.4h-2"/><path d="M9.5 16.5h5"/><circle cx="7.5" cy="16.8" r="2"/><circle cx="16.5" cy="16.8" r="2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M3.9 7.3l2.3 1.3M17.8 15.4l2.3 1.3M3.9 16.7l2.3-1.3M17.8 8.6l2.3-1.3"/><circle cx="12" cy="12" r="6.8"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h1M10.5 10h1M14.5 10h1M6.5 14h11"/></symbol>
+      <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4.5a2 2 0 1 1 4 0V6h4v4h-1.5a2 2 0 1 0 0 4H18v4h-4v-1.5a2 2 0 1 0-4 0V18H6v-4h1.5a2 2 0 1 0 0-4H6V6h4z"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.5 5.4 3.5 8.5s-1.1 5.9-3.5 8.5c-2.4-2.6-3.5-5.4-3.5-8.5s1.1-5.9 3.5-8.5z"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.7-3.5M4 13a8 8 0 0 0 14.7 3.5"/><path d="M5 3.5v4h4M19 20.5v-4h-4"/></symbol>
+      <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9.5 9.5h5v5h-5zM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5 13.8 10.2 20.5 12l-6.7 1.8L12 20.5l-1.8-6.7L3.5 12l6.7-1.8z"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.4"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.3-2.9 7.8-7 9-4.1-1.2-7-4.7-7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-hdd" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h.01M3 13h18"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><path d="M12 19.5h.01"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 7.5 12 3 3 7.5v9L12 21l9-4.5v-9z"/><path d="m3 7.5 9 4.5 9-4.5"/><path d="M12 12v9"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#modpacks">Saltar al contenido</a>
+
+  <!-- ============================== NAVBAR ============================== -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#inicio" aria-label="Zasa Launcher, inicio">
+        <img src="assets/logo.png" alt="" width="40" height="40">
+        <span class="brand-txt">
+          <span class="brand-name">ZASA <b>LAUNCHER</b></span>
+          <span class="brand-sub">ZickGamerrr Client</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Secciones">
+        <a href="#inicio" data-spy="inicio">Inicio</a>
+        <a href="#modpacks" data-spy="modpacks">Modpacks</a>
+        <a href="#garaje" data-spy="garaje">Garaje</a>
+        <a href="#configuracion" data-spy="configuracion">Configuración</a>
+        <a href="#descargas" data-spy="descargas">Descargas</a>
+        <span class="indicator" aria-hidden="true"></span>
+      </nav>
+      <a class="btn btn-sm btn-primary sheen nav-cta" data-download href="#descargas">
+        <svg class="ic"><use href="#i-download"/></svg>Descargar
+      </a>
+      <button class="btn btn-sm btn-icon menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+        <svg class="ic"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="inicio">
+      <div class="hero-bg" data-hero-bg aria-hidden="true"><div class="img"></div></div>
+      <canvas class="particles" data-particles="hero" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow reveal">ZickGamerrr Client</span>
+          <h1 class="reveal" style="--d:80ms">Zasa <span>Launcher</span></h1>
+          <p class="hero-sub reveal" style="--d:140ms"><span>1.21.1</span> Fabric</p>
+          <p class="lead reveal" style="--d:200ms">
+            Launcher de Minecraft Java para cuentas <strong>premium</strong> (Microsoft) y <strong>no premium</strong>,
+            con los Modpacks de Zick listos para jugar en un clic.
+          </p>
+          <div class="hero-actions reveal" style="--d:260ms">
+            <a class="btn btn-lg btn-primary sheen pulse" data-download href="#descargas">
+              <svg class="ic"><use href="#i-windows"/></svg>Descargar para Windows
+            </a>
+            <a class="btn btn-lg sheen" href="#modpacks">
+              <svg class="ic"><use href="#i-layers"/></svg>Ver modpacks
+            </a>
+          </div>
+          <ul class="hero-feats reveal" style="--d:320ms">
+            <li><svg class="ic"><use href="#i-globe"/></svg><span><b>Premium y no premium</b>Microsoft o solo un nombre</span></li>
+            <li><svg class="ic"><use href="#i-box"/></svg><span><b>Todas las versiones</b>Vanilla, Forge, NeoForge, Fabric…</span></li>
+            <li><svg class="ic"><use href="#i-refresh"/></svg><span><b>Siempre al día</b>Se actualiza con un botón</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-shot reveal" style="--d:200ms">
+          <div class="shot-3d" data-hero-shot>
+            <div class="window">
+              <img src="assets/launcher-inicio.jpg" alt="Pantalla de inicio de Zasa Launcher" width="1240" height="780">
+            </div>
+            <div class="float-chip fc-1"><svg class="ic"><use href="#i-car"/></svg><span><b>13</b> autos realistas</span></div>
+            <div class="float-chip fc-2"><svg class="ic"><use href="#i-sparkle"/></svg><span>Modpacks en <b>1 clic</b></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="statusbar reveal" style="--d:380ms">
+          <span class="st-item st-online"><i class="dot"></i>Launcher disponible</span>
+          <span class="st-item"><svg class="ic"><use href="#i-info"/></svg>Versión <b data-version>v1.1.0</b></span>
+          <span class="st-item"><svg class="ic"><use href="#i-box"/></svg>Minecraft <b>1.21.1</b> · Fabric</span>
+          <span class="st-item"><svg class="ic"><use href="#i-windows"/></svg>Windows 10/11 · 64 bits</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== MODPACKS ============================== -->
+    <section class="section modpacks" id="modpacks">
+      <div class="section-bg" data-parallax="0.16" aria-hidden="true">
+        <div class="img" style="background-image:url('assets/bg-modpacks.jpg')"></div>
+      </div>
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">Modpacks de Zick</span>
+          <h2>Modpacks destacados</h2>
+          <p class="lead">Un clic en <b>Jugar</b> y el launcher descarga los mods, instala Minecraft 1.21.1 con Fabric y abre el juego. Sin configurar nada.</p>
+        </header>
+
+        <div class="toolbar reveal" style="--d:80ms">
+          <div class="tabs" role="tablist" aria-label="Filtrar modpacks" data-seg="mp-filter">
+            <button class="tab on" role="tab" data-value="todos">Todos</button>
+            <button class="tab" role="tab" data-value="autos">Autos</button>
+            <button class="tab" role="tab" data-value="rtx">RTX / Shaders</button>
+            <button class="tab" role="tab" data-value="optimizacion">Optimización</button>
+            <span class="indicator" aria-hidden="true"></span>
+          </div>
+          <label class="search">
+            <svg class="ic"><use href="#i-search"/></svg>
+            <input type="search" id="mp-search" placeholder="Buscar modpacks…" aria-label="Buscar modpacks" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="mp-grid" id="mp-grid"></div>
+        <p class="empty" id="mp-empty" hidden>No hay modpacks que coincidan con la búsqueda.</p>
+      </div>
+    </section>
+
+    <!-- ============================== GARAJE ============================== -->
+    <section class="section garage" id="garaje">
+      <div class="section-bg" data-parallax="0.14" aria-hidden="true">
+        <div class="img std" style="background-image:url('assets/bg-autos-std.jpg')"></div>
+        <div class="img rtx" style="background-image:url('assets/bg-autos-rtx.jpg')"></div>
+        <div class="sweep"></div>
+      </div>
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">Garaje</span>
+          <h2>Autos incluidos</h2>
+          <p class="lead">13 autos en la pestaña creativa <b>Autos Realistas</b>, cada uno con su motor, su caja de cambios, sus sonidos y su interior.</p>
+        </header>
+
+        <div class="toolbar reveal" style="--d:80ms">
+          <div class="tabs tabs-scroll" role="tablist" aria-label="Filtrar autos" data-seg="car-filter">
+            <button class="tab on" role="tab" data-value="todos">Todos <small>13</small></button>
+            <button class="tab" role="tab" data-value="carreras">Carreras</button>
+            <button class="tab" role="tab" data-value="deportivos">Deportivos</button>
+            <button class="tab" role="tab" data-value="muscle">Muscle</button>
+            <button class="tab" role="tab" data-value="jdm">JDM</button>
+            <button class="tab" role="tab" data-value="todoterreno">Todoterreno</button>
+            <span class="indicator" aria-hidden="true"></span>
+          </div>
+          <div class="rtx-toggle">
+            <span class="rtx-lbl" data-mode="std">Estándar</span>
+            <button class="switch" id="rtx-switch" role="switch" aria-checked="false" aria-label="Modo RTX"></button>
+            <span class="rtx-lbl" data-mode="rtx"><svg class="ic"><use href="#i-sparkle"/></svg>Modo RTX</span>
+          </div>
+        </div>
+
+        <div class="car-grid" id="car-grid"></div>
+        <p class="footnote reveal">* Autos preparados (dos son los de las películas): no hay datos oficiales, la potencia es una estimación de esa preparación.</p>
+      </div>
+    </section>
+
+    <!-- ============================== CONFIGURACIÓN ============================== -->
+    <section class="section config" id="configuracion">
+      <div class="container config-grid">
+        <div class="config-copy">
+          <header class="section-head reveal">
+            <span class="eyebrow">Configuración del cliente</span>
+            <h2>Todo a tu manera</h2>
+            <p class="lead">Así se ajustan el launcher y el modpack. Es una vista previa interactiva: lo que guardes aquí se queda solo en este navegador.</p>
+          </header>
+          <ul class="checklist reveal" style="--d:80ms">
+            <li><svg class="ic"><use href="#i-check"/></svg>RAM y parámetros de lanzamiento por instalación</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Modo online (Microsoft) u offline al iniciar</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Controles propios para manejar los autos</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Java se descarga solo, en la versión correcta</li>
+          </ul>
+          <div class="window window-sm reveal" style="--d:140ms">
+            <img src="assets/launcher-login.jpg" alt="Inicio de sesión de Zasa Launcher: modo online y modo offline" width="1240" height="780" loading="lazy">
+          </div>
+        </div>
+
+        <div class="panel reveal" id="config" style="--d:120ms">
+          <div class="panel-top">
+            <div class="tabs" role="tablist" aria-label="Secciones de configuración" data-seg="cfg-tabs">
+              <button class="tab on" role="tab" data-value="general" aria-controls="pane-general" id="tab-general"><svg class="ic"><use href="#i-gear"/></svg>General</button>
+              <button class="tab" role="tab" data-value="graficos" aria-controls="pane-graficos" id="tab-graficos"><svg class="ic"><use href="#i-monitor"/></svg>Gráficos</button>
+              <button class="tab" role="tab" data-value="controles" aria-controls="pane-controles" id="tab-controles"><svg class="ic"><use href="#i-keyboard"/></svg>Controles</button>
+              <button class="tab" role="tab" data-value="mods" aria-controls="pane-mods" id="tab-mods"><svg class="ic"><use href="#i-puzzle"/></svg>Mods</button>
+              <span class="indicator" aria-hidden="true"></span>
+            </div>
+            <span class="preview-tag">Vista previa</span>
+          </div>
+
+          <div class="panes">
+            <!-- General -->
+            <div class="pane on" id="pane-general" role="tabpanel" aria-labelledby="tab-general">
+              <div class="row row-stack">
+                <div class="row-txt"><b>Cuenta</b><span>Elige cómo entrar al juego.</span></div>
+                <div class="seg" data-seg="account" role="group" aria-label="Tipo de cuenta">
+                  <button class="seg-btn on" data-value="premium"><svg class="ic"><use href="#i-globe"/></svg>Premium · Microsoft</button>
+                  <button class="seg-btn" data-value="offline"><svg class="ic"><use href="#i-seat"/></svg>No premium</button>
+                  <span class="indicator" aria-hidden="true"></span>
+                </div>
+                <div class="account-box" data-account="premium">
+                  <p class="muted">Inicia sesión con tu cuenta de Microsoft: servidores premium, tu skin y tu capa.</p>
+                  <button class="btn btn-connect sheen" id="btn-connect"><svg class="ic"><use href="#i-globe"/></svg>Conectar</button>
+                </div>
+                <div class="account-box" data-account="offline" hidden>
+                  <p class="muted">Solo hace falta un nombre de jugador (3 a 16 letras, números o _).</p>
+                  <label class="search field"><svg class="ic"><use href="#i-seat"/></svg>
+                    <input type="text" id="player-name" maxlength="16" placeholder="Tu nombre" aria-label="Nombre de jugador" autocomplete="off" spellcheck="false">
+                  </label>
+                  <span class="field-msg" id="name-msg" aria-live="polite"></span>
+                </div>
+              </div>
+              <div class="row"><div class="row-txt"><b>Ocultar el launcher al jugar</b><span>Vuelve a aparecer al cerrar Minecraft.</span></div><button class="switch" role="switch" data-key="hide" aria-label="Ocultar el launcher al jugar"></button></div>
+              <div class="row"><div class="row-txt"><b>Buscar actualizaciones al iniciar</b><span>Avisa cuando hay una versión nueva del launcher.</span></div><button class="switch" role="switch" data-key="updates" aria-label="Buscar actualizaciones al iniciar"></button></div>
+              <div class="row"><div class="row-txt"><b>Descargar Java automáticamente</b><span>La versión que pide cada Minecraft.</span></div><button class="switch" role="switch" data-key="java" aria-label="Descargar Java automáticamente"></button></div>
+              <div class="row row-stack">
+                <div class="row-txt"><b>Memoria RAM <output class="val" data-out="ram">4 GB</output></b><span>Recomendado para Zasa Autos: 4 GB.</span></div>
+                <input class="range" type="range" min="2" max="12" step="1" data-key="ram" aria-label="Memoria RAM en GB">
+              </div>
+            </div>
+
+            <!-- Gráficos -->
+            <div class="pane" id="pane-graficos" role="tabpanel" aria-labelledby="tab-graficos" hidden>
+              <div class="row"><div class="row-txt"><b>Shaders (Iris)</b><span>Luces, sombras y reflejos realistas. Pide una buena tarjeta gráfica.</span></div><button class="switch" role="switch" data-key="shaders" aria-label="Shaders"></button></div>
+              <div class="row row-stack">
+                <div class="row-txt"><b>Reflejos de los autos</b><span>También se cambian en el juego con la tecla K.</span></div>
+                <div class="seg" data-seg="reflections" role="group" aria-label="Reflejos de los autos">
+                  <button class="seg-btn" data-value="apagados">Apagados</button>
+                  <button class="seg-btn" data-value="basicos">Básicos</button>
+                  <button class="seg-btn on" data-value="completos">Completos</button>
+                  <span class="indicator" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="row row-stack">
+                <div class="row-txt"><b>Distancia de renderizado <output class="val" data-out="render">12 chunks</output></b><span>Con Distant Horizons el horizonte se ve mucho más lejos.</span></div>
+                <input class="range" type="range" min="4" max="32" step="1" data-key="render" aria-label="Distancia de renderizado en chunks">
+              </div>
+              <div class="row"><div class="row-txt"><b>Pantalla completa</b><span>Abrir Minecraft a pantalla completa.</span></div><button class="switch" role="switch" data-key="fullscreen" aria-label="Pantalla completa"></button></div>
+              <div class="row"><div class="row-txt"><b>Sincronización vertical</b><span>Evita cortes en la imagen; limita los FPS al monitor.</span></div><button class="switch" role="switch" data-key="vsync" aria-label="Sincronización vertical"></button></div>
+            </div>
+
+            <!-- Controles -->
+            <div class="pane" id="pane-controles" role="tabpanel" aria-labelledby="tab-controles" hidden>
+              <div class="row"><div class="row-txt"><b>Caja automática</b><span>P-R-N-D-M. Se cambia con la tecla G y el auto detenido.</span></div><button class="switch" role="switch" data-key="autoGear" aria-label="Caja automática"></button></div>
+              <div class="row"><div class="row-txt"><b>Control de tracción</b><span>Evita que patinen las ruedas al acelerar. Tecla N.</span></div><button class="switch" role="switch" data-key="traction" aria-label="Control de tracción"></button></div>
+              <ul class="keys" id="keys"></ul>
+            </div>
+
+            <!-- Mods -->
+            <div class="pane" id="pane-mods" role="tabpanel" aria-labelledby="tab-mods" hidden>
+              <label class="search field">
+                <svg class="ic"><use href="#i-search"/></svg>
+                <input type="search" id="mod-search" placeholder="Buscar mods…" aria-label="Buscar mods" autocomplete="off">
+              </label>
+              <div class="mod-list" id="mod-list"></div>
+              <p class="empty small" id="mod-empty" hidden>Ningún mod coincide.</p>
+            </div>
+          </div>
+
+          <div class="panel-foot">
+            <span class="cfg-status" id="cfg-status">Sin cambios</span>
+            <button class="btn btn-cancel btn-sm" id="cfg-cancel" disabled>Cancelar</button>
+            <button class="btn btn-save btn-sm sheen" id="cfg-save" disabled>Guardar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== DESCARGAS ============================== -->
+    <section class="section downloads" id="descargas">
+      <div class="section-bg" data-parallax="0.14" aria-hidden="true">
+        <div class="img" style="background-image:url('assets/bg-downloads.jpg')"></div>
+      </div>
+      <canvas class="particles" data-particles="soft" aria-hidden="true"></canvas>
+      <div class="container">
+        <header class="section-head center reveal">
+          <span class="eyebrow">Descargas</span>
+          <h2>Descarga Zasa Launcher</h2>
+          <p class="lead">Instalador para Windows. Java y Minecraft se descargan solos la primera vez.</p>
+        </header>
+
+        <div class="dl-card reveal" style="--d:80ms">
+          <img class="dl-logo" src="assets/logo.png" alt="" width="88" height="88" loading="lazy">
+          <div class="dl-info">
+            <h3>Zasa Launcher para Windows</h3>
+            <p><span class="chip chip-cyan" data-version>v1.1.0</span><span class="chip">Instalador</span><span class="chip">Windows 10/11 · 64 bits</span></p>
+          </div>
+          <div class="dl-action">
+            <a class="btn btn-xl btn-primary sheen pulse" data-download href="#descargas">
+              <svg class="ic"><use href="#i-download"/></svg>Descargar para Windows
+            </a>
+            <p class="dl-note">La descarga empieza sola (<span data-download-size>118 MB</span>) y siempre es la última versión.</p>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal" style="--d:0ms">
+            <span class="step-n">01</span>
+            <h3>Descarga e instalación</h3>
+            <p>Si Windows muestra «Windows protegió tu PC», hay que pulsar <b>Más información</b> y luego <b>Ejecutar de todas formas</b>.</p>
+          </li>
+          <li class="step reveal" style="--d:90ms">
+            <span class="step-n">02</span>
+            <h3>Modo de juego</h3>
+            <p><b>Online</b> con cuenta de Microsoft (premium) u <b>offline</b> con solo un nombre (no premium).</p>
+          </li>
+          <li class="step reveal" style="--d:180ms">
+            <span class="step-n">03</span>
+            <h3>A jugar</h3>
+            <p>En <b>Modpacks de Zick</b>, Zasa Autos y <b>Instalar y jugar</b>. El launcher hace el resto.</p>
+          </li>
+        </ol>
+
+        <ul class="reqs reveal">
+          <li><svg class="ic"><use href="#i-windows"/></svg>Windows 10 u 11 (64 bits)</li>
+          <li><svg class="ic"><use href="#i-chip"/></svg>4 GB de RAM para el modpack</li>
+          <li><svg class="ic"><use href="#i-hdd"/></svg>2 GB de espacio libre</li>
+          <li><svg class="ic"><use href="#i-wifi"/></svg>Internet en la primera descarga</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="footer">
+    <div class="container foot-inner">
+      <div class="foot-brand">
+        <a class="brand" href="#inicio">
+          <img src="assets/logo.png" alt="" width="40" height="40" loading="lazy">
+          <span class="brand-txt"><span class="brand-name">ZASA <b>LAUNCHER</b></span><span class="brand-sub">ZickGamerrr Client</span></span>
+        </a>
+        <p class="muted">Launcher de Minecraft Java premium y no premium con los Modpacks de Zick.</p>
+      </div>
+      <nav class="foot-links" aria-label="Pie de página">
+        <a href="#inicio">Inicio</a>
+        <a href="#modpacks">Modpacks</a>
+        <a href="#garaje">Garaje</a>
+        <a href="#configuracion">Configuración</a>
+        <a href="#descargas">Descargas</a>
+      </nav>
+    </div>
+    <div class="container foot-bottom">
+      <p>© <span data-year>2026</span> <b>ZickGamerrr Client</b> · Zasa Launcher. Hecho por Zick.</p>
+      <p class="legal">No es un producto oficial de Minecraft. No está aprobado por Mojang ni Microsoft ni asociado con ellos. Las marcas y modelos de los autos pertenecen a sus respectivos dueños.</p>
+    </div>
+  </footer>
+
+  <button class="btn btn-icon to-top" id="to-top" aria-label="Volver arriba"><svg class="ic"><use href="#i-arrow-up"/></svg></button>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <div class="modal-inner" id="modal-body"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p class="noscript">Activa JavaScript para ver los modpacks y el garaje.</p></noscript>
+</body>
+</html>
