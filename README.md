@@ -58,6 +58,10 @@ Mientras una imagen carga se ve un fondo animado y luego aparece con un fundido.
 
 Para que la vista previa al compartir funcione en todas las redes, cambia en `index.html` `content="assets/og-image.jpg"` por la dirección completa, por ejemplo `https://TU-USUARIO.github.io/zasa-launcher/assets/og-image.jpg`.
 
+## Si después de subir cambios la web se ve igual
+
+GitHub Pages tarda 1 o 2 minutos en publicar y el navegador guarda los archivos unos minutos. Recarga con **Ctrl + F5**. Si cambias `app.js` o `styles.css`, sube también el número `?v=` que aparece en `index.html` (por ejemplo de `20261221-3` a `20261221-4`): así todos los visitantes reciben la versión nueva al momento.
+
 ## Notas
 
 - La sección **Configuración del cliente** es una vista previa interactiva: lo que se guarda ahí queda solo en el navegador de cada visitante.
