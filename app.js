@@ -6,7 +6,7 @@
    - CONFIG.github       repositorio de GitHub de la web (vacío = se detecta solo)
    - CONFIG.version      versión de reserva (la real se lee de GitHub Releases)
    - MODPACKS            tarjetas de "Modpacks destacados"
-   - AUTOS               tarjetas del garaje (fotos en assets/autos/<id>.jpg)
+   - AUTOS               tarjetas del garaje (fotos en assets/auto-<id>.webp)
    ========================================================================= */
 
 const CONFIG = {
@@ -44,7 +44,7 @@ const MODPACKS = [
     mc: '1.21.1',
     loader: 'Fabric 0.20.1',
     tags: ['autos', 'optimizacion'],
-    cover: 'assets/bg-autos-std.jpg',
+    cover: 'assets/bg-autos-std.webp',
     icon: 'assets/logo.png',
     description: 'Los 13 autos realistas con física, caja manual o automática, luces, sonidos y cámara cinematográfica. Con Sodium, Distant Horizons y JourneyMap.',
     ram: '4 GB',
@@ -60,7 +60,7 @@ const MODPACKS = [
     mc: '1.21.1',
     loader: 'Fabric',
     tags: ['autos', 'rtx'],
-    cover: 'assets/bg-autos-rtx.jpg',
+    cover: 'assets/bg-autos-rtx.webp',
     icon: 'assets/logo.png',
     description: 'Zasa Autos con shaders, luces y reflejos en tiempo real, pensado para PCs con una tarjeta gráfica potente.',
     ram: '',
@@ -408,14 +408,14 @@ function renderModpacks() {
     <div class="cell" data-tags="${p.tags.join(' ')}" data-search="${esc(search)}">
       <div class="reveal" style="--d:${i * 90}ms">
         <article class="card mp-card tilt">
-          <div class="mp-cover">
-            <img class="cover" src="${p.cover}" alt="" loading="lazy" width="640" height="360">
+          <div class="mp-cover ph">
+            <img class="cover" src="${p.cover}" alt="" loading="lazy" decoding="async" width="640" height="360">
             <div class="mp-badges">
               ${p.version ? `<span class="chip chip-cyan">v${esc(p.version)}</span>` : ''}
               <span class="chip">${esc(p.loader.split(' ')[0])} · ${esc(p.mc)}</span>
             </div>
             ${soon ? '<span class="ribbon">Próximamente</span>' : ''}
-            <img class="mp-icon" src="${p.icon}" alt="" loading="lazy" width="72" height="72">
+            <img class="mp-icon" src="${p.icon}" alt="" loading="lazy" decoding="async" width="72" height="72" onerror="this.hidden=true">
           </div>
           <div class="mp-body">
             <span class="mp-edition">${esc(p.edition)}</span>
@@ -482,8 +482,8 @@ function setupModal() {
     const soon = p.status !== 'disponible';
     const mods = p.mods.map((m) => MODS.find((x) => x.id === m)).filter(Boolean);
     body.innerHTML = `
-      <div class="md-hero">
-        <img src="${p.cover}" alt="">
+      <div class="md-hero ph">
+        <img src="${p.cover}" alt="" decoding="async">
         <button class="btn btn-icon btn-sm md-close" type="button" data-close aria-label="Cerrar">${icon('x')}</button>
       </div>
       <div class="md-body">
@@ -506,6 +506,7 @@ function setupModal() {
           ${soon ? '' : `<a class="btn btn-sm btn-primary sheen" href="#descargas" data-close>${icon('download')}Descargar launcher</a>`}
         </div>
       </div>`;
+    $$('.md-hero img', body).forEach((img) => smartImage(img, 'layers'));
     if (typeof modal.showModal === 'function') modal.showModal();
     else modal.setAttribute('open', '');
   };
@@ -526,8 +527,8 @@ function renderCars() {
     <div class="cell" data-cat="${a.cat}">
       <div class="reveal" style="--d:${(i % 4) * 70}ms">
         <article class="car">
-          <div class="car-img">
-            <img src="assets/autos/${a.id}.jpg" alt="${esc(a.name)} dentro de Minecraft" loading="lazy" width="640" height="400">
+          <div class="car-img ph">
+            <img src="assets/auto-${a.id}.webp" alt="${esc(a.name)} dentro de Minecraft" data-label="${esc(a.name)}" loading="lazy" decoding="async" width="640" height="400">
             <span class="car-num">#${String(i + 1).padStart(2, '0')}</span>
             <span class="car-cat">${CATS[a.cat]}</span>
           </div>
@@ -706,6 +707,68 @@ function setupConfig() {
   sync();
 }
 
+/* ----------------------------------- imágenes ----------------------------------- */
+/* Mientras cargan se ve un esqueleto animado; al cargar aparecen con un fundido.
+   Si fallan se reintenta una vez y, si siguen sin cargar, se muestra un recuadro con icono
+   en lugar del texto alternativo roto. */
+function smartImage(img, iconName = 'car') {
+  const frame = img.closest('.ph');
+  if (!frame || img.dataset.smart) return;
+  img.dataset.smart = '1';
+  img.classList.add('ph-img');
+  let retried = false;
+  const done = () => {
+    if (!img.naturalWidth) return;
+    frame.classList.remove('is-loading', 'is-failed');
+    img.classList.add('is-loaded');
+  };
+  const fail = () => {
+    if (!retried) {
+      retried = true;
+      const src = img.getAttribute('src').replace(/[?&]r=\d+$/, '');
+      setTimeout(() => { img.src = `${src}${src.includes('?') ? '&' : '?'}r=${Date.now()}`; }, 1200);
+      return;
+    }
+    frame.classList.remove('is-loading');
+    frame.classList.add('is-failed');
+    if (!frame.querySelector('.ph-fallback')) {
+      frame.insertAdjacentHTML('afterbegin', `<div class="ph-fallback" aria-hidden="true">${icon(iconName)}<span>${esc(img.dataset.label || 'Zasa Launcher')}</span></div>`);
+    }
+  };
+  img.addEventListener('load', done);
+  img.addEventListener('error', fail);
+  if (img.complete) {
+    if (img.naturalWidth) { done(); return; }
+    if (img.getAttribute('src')) { fail(); return; } // ya falló antes de que cargara este script
+  }
+  frame.classList.add('is-loading');
+}
+
+/* Fondos: aparecen con fundido cuando terminan de descargarse (hasta entonces, fondo oscuro) */
+function setupBackgrounds() {
+  $$('.hero-bg .img, .section-bg .img').forEach((el) => {
+    const m = getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/);
+    if (!m) { el.classList.add('ready'); return; }
+    const probe = new Image();
+    probe.decoding = 'async';
+    probe.onload = () => el.classList.add('ready');
+    probe.onerror = () => {
+      // un reintento; si vuelve a fallar se queda el fondo oscuro de la sección
+      setTimeout(() => { const p2 = new Image(); p2.onload = () => { el.style.backgroundImage = `url("${p2.src}")`; el.classList.add('ready'); }; p2.src = `${m[1]}?r=${Date.now()}`; }, 1500);
+    };
+    probe.src = m[1];
+  });
+}
+
+/* Cuando la portada ya cargó, se descargan en segundo plano las fotos de más abajo,
+   así al bajar ya están listas. */
+function prefetchLazyImages() {
+  const go = () => $$('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+  const later = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1200));
+  if (document.readyState === 'complete') later();
+  else window.addEventListener('load', later, { once: true });
+}
+
 /* ---------------------------------- descargas ---------------------------------- */
 /** "usuario/repositorio" de GitHub: el de CONFIG o el de la dirección de GitHub Pages */
 function repoSlug() {
@@ -774,6 +837,11 @@ function init() {
 
   renderModpacks();
   renderCars();
+  $$('.car-img img').forEach((img) => smartImage(img, 'car'));
+  $$('.mp-cover img.cover').forEach((img) => smartImage(img, 'layers'));
+  $$('.window img').forEach((img) => smartImage(img, 'monitor'));
+  setupBackgrounds();
+  prefetchLazyImages();
   setupNav();
   setupModpackFilters();
   setupGarage();

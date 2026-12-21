@@ -318,13 +318,17 @@ h3 { font-size: 18px; font-weight: 700; }
   display: flex; flex-direction: column; justify-content: center;
   padding: calc(var(--nav-h) + 48px) 0 40px;
 }
-.hero-bg { position: absolute; inset: -50px; z-index: 0; will-change: transform; }
+.hero-bg {
+  position: absolute; inset: -50px; z-index: 0; will-change: transform;
+  background: radial-gradient(ellipse at 70% 30%, rgba(var(--cyan-rgb), .1), transparent 60%), #0b0f14;
+}
 .hero-bg .img, .section-bg .img {
   position: absolute; inset: 0; background-size: cover; background-position: center; background-repeat: no-repeat;
   animation: kenburns 34s ease-in-out infinite alternate;
   will-change: transform;
+  transition: opacity 1s var(--ease);
 }
-.hero-bg .img { background-image: url('assets/bg-hero.jpg'); }
+.hero-bg .img { background-image: url('assets/bg-hero.webp'); }
 @keyframes kenburns {
   0%   { transform: scale(1.04) translate3d(0, 0, 0); }
   100% { transform: scale(1.14) translate3d(-1.6%, -1.2%, 0); }
@@ -818,4 +822,37 @@ kbd {
   .particles, .sweep { display: none; }
   .tilt, .shot-3d { transform: none !important; }
   .hero-bg, .section-bg { transform: none !important; }
+}
+
+/* ===================== Carga de imágenes ===================== */
+/* Fondos: invisibles hasta que terminan de descargarse (se ve el fondo oscuro de la sección) */
+.js .hero-bg .img:not(.ready), .js .section-bg .img:not(.ready) { opacity: 0 !important; }
+
+/* Fotos: esqueleto animado mientras cargan, fundido al aparecer y recuadro si fallan */
+.ph { background-color: #0d131a; }
+.ph.is-loading {
+  background-image: linear-gradient(105deg, transparent 25%, rgba(255, 255, 255, .045) 42%, rgba(var(--cyan-rgb), .09) 50%, rgba(255, 255, 255, .045) 58%, transparent 75%);
+  background-size: 250% 100%;
+  animation: phShimmer 1.5s linear infinite;
+}
+@keyframes phShimmer { from { background-position: 130% 0; } to { background-position: -130% 0; } }
+.ph-img { color: transparent; } /* nunca se ve el texto alternativo */
+.js .ph-img:not(.is-loaded) { opacity: 0; }
+.ph-img.is-loaded { animation: phFade .7s var(--ease) both; }
+@keyframes phFade { from { opacity: 0; } to { opacity: 1; } }
+.ph.is-failed .ph-img { visibility: hidden; }
+.ph-fallback {
+  position: absolute; inset: 0; z-index: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: 16px; text-align: center;
+  color: #6b7a8c; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(var(--cyan-rgb), .1), transparent 62%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, .018) 0 12px, transparent 12px 24px),
+    #0d131a;
+}
+.ph-fallback .ic { width: 40px; height: 40px; color: rgba(var(--cyan-rgb), .55); }
+@media (prefers-reduced-motion: reduce) {
+  .ph.is-loading { animation: none; background-image: none; }
+  .js .hero-bg .img:not(.ready), .js .section-bg .img:not(.ready) { opacity: 1 !important; }
 }

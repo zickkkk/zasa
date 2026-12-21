@@ -15,6 +15,7 @@ assets/         imágenes (fondos, logo, fotos de los autos)
 1. Crea un repositorio **público** en GitHub, por ejemplo `zasa-launcher`.
 2. Descomprime el `.zip`. En el repositorio pulsa **Add file → Upload files** y arrastra **todo el contenido** de la carpeta (`index.html`, `styles.css`, `app.js`, `README.md`, `.nojekyll` y la carpeta `assets`). Pulsa **Commit changes**.
 3. Ve a **Settings → Pages**. En **Source** elige **Deploy from a branch**, rama **main** y carpeta **/(root)**. Pulsa **Save**.
+   Si ya tenías una versión anterior subida, sube los archivos nuevos encima y borra del repositorio la carpeta `assets/autos` y los `.jpg` de `assets/` (menos `og-image.jpg`): ya no se usan.
 4. En uno o dos minutos la página queda en `https://TU-USUARIO.github.io/zasa-launcher/`.
 
 Si llamas al repositorio `TU-USUARIO.github.io`, la dirección es directamente `https://TU-USUARIO.github.io/`.
@@ -31,7 +32,7 @@ Casi todo está al principio de `app.js`:
 | Huecos de **Próximamente** en modpacks | `CONFIG.modpackSlots` |
 | Modpacks (nombre, versión, descripción, etiquetas) | `MODPACKS` |
 | Publicar **Zasa Autos RTX** | en `MODPACKS`, cambia su `status` de `'proximamente'` a `'disponible'` y pon su `version` |
-| Autos del garaje | `AUTOS` (la foto de cada uno es `assets/autos/<id>.jpg`) |
+| Autos del garaje | `AUTOS` (la foto de cada uno es `assets/auto-<id>.webp`) |
 
 Etiquetas de los modpacks para los filtros: `autos`, `rtx`, `optimizacion`.
 
@@ -41,17 +42,21 @@ Puedes reemplazar cualquier imagen por otra **con el mismo nombre**:
 
 | Archivo | Dónde sale | Tamaño recomendado |
 |---|---|---|
-| `assets/bg-hero.jpg` | fondo de la portada | 1920×1080 |
-| `assets/bg-modpacks.jpg` | fondo de Modpacks | 1920×1080 |
-| `assets/bg-autos-std.jpg` | fondo del garaje, modo Estándar | 1920×1080 |
-| `assets/bg-autos-rtx.jpg` | fondo del garaje, modo RTX | 1920×1080 |
-| `assets/bg-downloads.jpg` | fondo de Descargas | 1920×1080 |
-| `assets/launcher-inicio.jpg`, `assets/launcher-login.jpg` | capturas del launcher | 1240×780 |
+| `assets/bg-hero.webp` | fondo de la portada | 1920×1080 |
+| `assets/bg-modpacks.webp` | fondo de Modpacks | 1920×1080 |
+| `assets/bg-autos-std.webp` | fondo del garaje, modo Estándar | 1920×1080 |
+| `assets/bg-autos-rtx.webp` | fondo del garaje, modo RTX | 1920×1080 |
+| `assets/bg-downloads.webp` | fondo de Descargas | 1920×1080 |
+| `assets/launcher-inicio.webp`, `assets/launcher-login.webp` | capturas del launcher | 1240×780 |
 | `assets/logo.png`, `assets/favicon.png` | logo y icono de la pestaña | 160×160 y 64×64 |
-| `assets/autos/*.jpg` | fotos de los autos | 640×400 |
+| `assets/auto-<id>.webp` | fotos de los autos (por ejemplo `auto-gt3.webp`) | 640×400 |
 | `assets/og-image.jpg` | vista previa al compartir el enlace | 1200×630 |
 
-Usa JPG de menos de 300 KB para que cargue rápido. Para que la vista previa al compartir funcione en todas las redes, cambia en `index.html` `content="assets/og-image.jpg"` por la dirección completa, por ejemplo `https://TU-USUARIO.github.io/zasa-launcher/assets/og-image.jpg`.
+Las imágenes están en **WebP** (pesan un 40 % menos que en JPG). Si cambias una, guárdala como .webp con el mismo nombre; puedes convertirla gratis en https://squoosh.app. Todas van directamente dentro de `assets/`, sin subcarpetas.
+
+Mientras una imagen carga se ve un fondo animado y luego aparece con un fundido. Si no carga, se reintenta una vez y, si sigue fallando, se muestra un recuadro con el nombre en lugar de una imagen rota.
+
+Para que la vista previa al compartir funcione en todas las redes, cambia en `index.html` `content="assets/og-image.jpg"` por la dirección completa, por ejemplo `https://TU-USUARIO.github.io/zasa-launcher/assets/og-image.jpg`.
 
 ## Notas
 
