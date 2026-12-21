@@ -3,19 +3,23 @@
    Zasa Launcher · web (JS vanilla, sin dependencias)
 
    Para actualizar la página normalmente solo hay que tocar este bloque:
-   - CONFIG.version      versión del launcher que se muestra
-   - CONFIG.downloadUrl  enlace de descarga directa del instalador
+   - CONFIG.github       repositorio de GitHub de la web (vacío = se detecta solo)
+   - CONFIG.version      versión de reserva (la real se lee de GitHub Releases)
    - MODPACKS            tarjetas de "Modpacks destacados"
    - AUTOS               tarjetas del garaje (fotos en assets/autos/<id>.jpg)
    ========================================================================= */
 
 const CONFIG = {
+  // El botón "Descargar" baja el instalador de GitHub Releases (lo sube Zasa Admin al publicar):
+  // https://github.com/<github>/releases/latest/download/ZasaLauncher-Setup.exe → siempre la última versión.
+  // Vacío = se detecta solo desde la dirección de la web (usuario.github.io/repositorio).
+  github: '',
+  assetName: 'ZasaLauncher-Setup.exe',
+  // Se muestran mientras carga y si GitHub no responde; si no, se leen de la última release.
   version: '1.1.0',
-  // Descarga directa del instalador (sin abrir Google Drive). Zasa Admin reemplaza este archivo en cada
-  // actualización sin cambiar su enlace, así que siempre baja la última versión.
-  // Lo copias en Zasa Admin → Actualizar launcher → "Enlace de descarga directa".
-  downloadUrl: 'https://drive.usercontent.google.com/download?id=1_6b1eisNi4Odw3D4g2rN6iX8j0saNzoA&export=download&confirm=t',
   downloadSize: '118 MB',
+  // Solo si la web no está en GitHub Pages ni tiene "github" puesto (por ejemplo, al abrirla en tu PC).
+  fallbackUrl: 'https://drive.google.com/drive/folders/14axG-eKlNqOF4PnKuOZTcfgrOJM5hFl5',
   // Huecos totales de la sección de modpacks (los libres salen como PRÓXIMAMENTE).
   modpackSlots: 4,
 };
@@ -702,23 +706,71 @@ function setupConfig() {
   sync();
 }
 
-/* ------------------------------------ inicio ------------------------------------ */
-function init() {
+/* ---------------------------------- descargas ---------------------------------- */
+/** "usuario/repositorio" de GitHub: el de CONFIG o el de la dirección de GitHub Pages */
+function repoSlug() {
+  const c = String(CONFIG.github || '').trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/\/+$/, '');
+  if (/^[\w-]+\/[\w.-]+$/.test(c)) return c;
+  const m = location.hostname.toLowerCase().match(/^([a-z0-9-]+)\.github\.io$/);
+  if (!m) return null;
+  const seg = location.pathname.split('/').filter(Boolean)[0];
+  return seg && !/\.html?$/i.test(seg) ? `${m[1]}/${seg}` : `${m[1]}/${m[1]}.github.io`;
+}
+
+function renderDownloadInfo() {
   $$('[data-version]').forEach((e) => { e.textContent = `v${CONFIG.version}`; });
-  $$('[data-year]').forEach((e) => { e.textContent = String(new Date().getFullYear()); });
-  // Descarga directa en la misma pestaña: el navegador guarda el .exe y la página no cambia.
-  $$('[data-download]').forEach((a) => {
-    a.href = CONFIG.downloadUrl;
-    a.setAttribute('download', '');
+  $$('[data-download-size]').forEach((e) => { e.textContent = CONFIG.downloadSize; });
+}
+
+/** Versión y tamaño de la última release (guardado 10 min para no gastar el límite de la API) */
+async function latestRelease(repo) {
+  const KEY = 'zasa-web-release';
+  try {
+    const c = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+    if (c && c.repo === repo && Date.now() - c.t < 10 * 60e3) return c.data;
+  } catch { /* sin sessionStorage */ }
+  const r = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } });
+  let data = null;
+  if (r.status === 404) data = { none: true };
+  else if (r.ok) {
+    const j = await r.json();
+    const asset = (j.assets || []).find((a) => a.name === CONFIG.assetName);
+    data = asset ? { version: String(j.tag_name || '').replace(/^v/i, ''), size: asset.size } : { none: true };
+  }
+  if (data) {
+    try { sessionStorage.setItem(KEY, JSON.stringify({ repo, t: Date.now(), data })); } catch { /* */ }
+  }
+  return data;
+}
+
+function setupDownloads() {
+  const repo = repoSlug();
+  const links = $$('[data-download]');
+  const setHref = (href) => links.forEach((a) => { a.href = href; });
+  links.forEach((a) => {
+    // misma pestaña: el navegador guarda el .exe y la página no cambia
     a.removeAttribute('target');
-    // Sin "Referer" Google entrega el .exe directamente; con él muestra su página de aviso de virus.
-    a.referrerPolicy = 'no-referrer';
-    a.rel = 'noreferrer';
+    a.setAttribute('download', '');
     a.addEventListener('click', () => {
-      toast(`Descargando Zasa Launcher v${CONFIG.version} (${CONFIG.downloadSize})…`, 4500);
+      if (a.href.includes('/releases/')) toast(`Descargando Zasa Launcher v${CONFIG.version} (${CONFIG.downloadSize})…`, 4500);
     });
   });
-  $$('[data-download-size]').forEach((e) => { e.textContent = CONFIG.downloadSize; });
+  setHref(repo ? `https://github.com/${repo}/releases/latest/download/${CONFIG.assetName}` : CONFIG.fallbackUrl);
+  renderDownloadInfo();
+  if (!repo) return;
+  latestRelease(repo).then((d) => {
+    if (!d) return; // GitHub no respondió: se queda el enlace de GitHub y los valores de CONFIG
+    if (d.none) { setHref(CONFIG.fallbackUrl); return; } // todavía no hay instalador en GitHub
+    CONFIG.version = d.version;
+    CONFIG.downloadSize = `${Math.round(d.size / 1048576)} MB`;
+    renderDownloadInfo();
+  }).catch(() => {});
+}
+
+/* ------------------------------------ inicio ------------------------------------ */
+function init() {
+  $$('[data-year]').forEach((e) => { e.textContent = String(new Date().getFullYear()); });
+  setupDownloads();
 
   renderModpacks();
   renderCars();

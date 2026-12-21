@@ -25,8 +25,9 @@ Casi todo está al principio de `app.js`:
 
 | Qué | Dónde |
 |---|---|
-| Versión y tamaño que se muestran | `CONFIG.version` y `CONFIG.downloadSize` (cámbialos al publicar una versión nueva del launcher) |
-| Enlace de los botones **Descargar** | `CONFIG.downloadUrl`: descarga directa del instalador, sin abrir Google Drive. No hay que tocarlo: Zasa Admin reemplaza el archivo en cada actualización y el enlace sigue siendo el mismo. Si algún día cambia, cópialo en Zasa Admin → **Actualizar launcher** → **Enlace de descarga directa**. |
+| Botones **Descargar** | No hay que tocar nada. Bajan `ZasaLauncher-Setup.exe` de la última release de GitHub del mismo repositorio de la web (`https://github.com/usuario/repositorio/releases/latest/download/ZasaLauncher-Setup.exe`). Zasa Admin lo sube allí al publicar cada versión. |
+| Versión y tamaño que se muestran | Se leen solos de la última release. `CONFIG.version` y `CONFIG.downloadSize` solo se ven si GitHub no responde. |
+| Repositorio | `CONFIG.github`: vacío funciona en `usuario.github.io/repositorio`. Ponlo (`usuario/repositorio`) solo si usas un dominio propio. |
 | Huecos de **Próximamente** en modpacks | `CONFIG.modpackSlots` |
 | Modpacks (nombre, versión, descripción, etiquetas) | `MODPACKS` |
 | Publicar **Zasa Autos RTX** | en `MODPACKS`, cambia su `status` de `'proximamente'` a `'disponible'` y pon su `version` |
@@ -56,3 +57,14 @@ Usa JPG de menos de 300 KB para que cargue rápido. Para que la vista previa al 
 
 - La sección **Configuración del cliente** es una vista previa interactiva: lo que se guarda ahí queda solo en el navegador de cada visitante.
 - Si el visitante tiene activado "reducir movimiento" en su sistema, se desactivan el parallax, las partículas y las animaciones.
+
+## Botón de descarga (GitHub Releases)
+
+Google Drive muestra una página de aviso con archivos grandes, así que el instalador se descarga desde las **Releases** del mismo repositorio de la web. Lo sube **Zasa Admin**:
+
+1. En Zasa Admin → **Actualizar launcher** → **Descarga desde tu página web**, pulsa **Crear token**.
+2. En GitHub: **Repository access** → *Only select repositories* → el repositorio de la web. **Permissions** → **Contents**: *Read and write*. Genera el token y cópialo.
+3. Pega el repositorio y el token en Zasa Admin y pulsa **Guardar y comprobar**.
+4. Pulsa **Subir vX.Y.Z a GitHub** para subir la versión actual. Las siguientes se suben solas al pulsar **Publicar actualización**.
+
+El repositorio necesita tener los archivos de la web subidos antes (una release no se puede crear en un repositorio vacío).
