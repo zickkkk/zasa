@@ -62,7 +62,7 @@ const MODPACKS = [
     tags: ['autos', 'rtx'],
     cover: 'assets/bg-autos-rtx.webp',
     icon: 'assets/logo.png',
-    description: 'Zasa Autos con shaders, luces y reflejos en tiempo real, pensado para PCs con una tarjeta gráfica potente.',
+    description: 'Zasa Autos con shaders, luces y reflejos en tiempo real, pensado para PCs con una tarjeta gráfica potente (RTX2000 o RX6000).',
     ram: '',
     size: '',
     mods: [],
